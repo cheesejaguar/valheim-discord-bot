@@ -8,7 +8,7 @@ on:
 
 jobs:
   lint:
-    runs-on: ubuntu-latest
+    runs-on: ubuntu-24.04 # setup-python still provides Python 3.9 on this image
     steps:
     - uses: actions/checkout@v4
     
@@ -39,7 +39,7 @@ jobs:
         mypy src/ --ignore-missing-imports
 
   test:
-    runs-on: ubuntu-latest
+    runs-on: ubuntu-24.04 # setup-python still provides Python 3.9 on this image
     strategy:
       matrix:
         python-version: [3.9, "3.12"]
@@ -80,7 +80,7 @@ jobs:
         verbose: true
 
   security:
-    runs-on: ubuntu-latest
+    runs-on: ubuntu-24.04 # setup-python still provides Python 3.9 on this image
     steps:
     - uses: actions/checkout@v4
     
